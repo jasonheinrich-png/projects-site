@@ -258,14 +258,14 @@
     "repo": "voice-lab",
     "goal": "Turn a script or a slide deck into a narrated, lip-synced video in the owner's own cloned voice, entirely on home hardware.",
     "tagline": "Local voice cloning and lip-synced talking video, from text or slides, with consent built in.",
-    "overview": "A local studio that speaks text in a cloned voice and turns it into lip-synced talking video, with nothing sent to the cloud. Voices are only cloned with the speaker's consent, and recordings, trained models and secrets never leave the machine or enter the repository. The Voice Studio app queues jobs on a GPU, can narrate a slide deck into a video, and offers an API so other home apps can request speech. Candidate voice models were compared in blind listening rounds before the default was chosen.",
+    "overview": "A local studio that speaks text in a cloned voice and turns it into lip-synced talking video, with nothing sent to the cloud. Voices are only cloned with the speaker's consent, and recordings and trained models stay on the machine, out of the repository. The Voice Studio app queues jobs on a GPU, can narrate a slide deck into a video, and offers an API so other home apps can request speech. Candidate voice models were compared in blind listening rounds before the default was chosen.",
     "features": [
       "Text-to-speech in a cloned voice, with Chatterbox as the default and GPT-SoVITS as the fallback",
       "Lip-synced talking-head video from any audio track (LatentSync 1.5)",
       "Slide deck to narrated video, with a pronunciation list for tricky words",
       "GPU job queue and a REST API that other home apps can call",
       "Blind listening bake-offs to choose between voice models",
-      "Consent-only cloning; a commit hook blocks audio, models and secrets from the repository"
+      "Consent-only cloning; a commit hook keeps audio and model files out of the repository"
     ],
     "tech": [
       "Python",
