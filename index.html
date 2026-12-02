@@ -108,6 +108,16 @@
         <div><dt>Where it stands</dt><dd>Version 1.0 is installed and working on a reMarkable 2, with the extension chooser, split-screen and Ghostwriter in use.</dd></div>
       </dl>
     </li>
+    <li class="row">
+      <div class="row-head">
+        <h2><a href="#voice-studio">Voice Studio</a></h2>
+        <span class="status status-active">Active</span>
+      </div>
+      <dl class="row-body">
+        <div><dt>Goal</dt><dd>Turn a script or a slide deck into a narrated, lip-synced video in the owner&#x27;s own cloned voice, entirely on home hardware.</dd></div>
+        <div><dt>Where it stands</dt><dd>Voice Studio is in daily use with a Chatterbox voice chosen in a blind test. Lip-sync and slide-to-video work, and the GPU work is moving to a dedicated home-lab card.</dd></div>
+      </dl>
+    </li>
     </ol>
   </section>
   <section aria-label="Project details" class="details">
@@ -298,6 +308,27 @@
     <ul class="features"><li>Step-by-step connection wizard; no Python, Git or SSH client needed</li><li>Checked backup before any change, with install and rollback handled as one transaction</li><li>On-tablet extension chooser to switch add-ons on and off</li><li>Split-screen, and Ghostwriter: write a question by hand and Claude answers on the page</li><li>Offline how-to guide built into the app</li><li>Single Windows installer that bundles its runtime and tablet components</li></ul>
     <h3>Tech</h3>
     <ul class="tags"><li>Python</li><li>PySide6</li><li>Paramiko</li><li>PyInstaller</li><li>QML</li><li>C#</li><li>PowerShell</li><li>reMarkable 2</li><li>Claude API</li></ul>
+    <p class="top"><a href="#top">Back to all projects</a></p>
+  </article>
+  <article class="project" id="voice-studio">
+    <header>
+      <h2>Voice Studio</h2>
+      <p class="tagline">Local voice cloning and lip-synced talking video, from text or slides, with consent built in.</p>
+      <dl class="meta">
+        <div><dt>Status</dt><dd><span class="status status-active">Active</span></dd></div>
+        <div><dt>Updated</dt><dd>November 2026</dd></div>
+        <div><dt>Repository</dt><dd><code>voice-lab</code> (private)</dd></div>
+      </dl>
+    </header>
+    <dl class="goal-now">
+      <div><dt>Goal</dt><dd>Turn a script or a slide deck into a narrated, lip-synced video in the owner&#x27;s own cloned voice, entirely on home hardware.</dd></div>
+      <div><dt>Where it stands</dt><dd>Voice Studio is in daily use with a Chatterbox voice chosen in a blind test. Lip-sync and slide-to-video work, and the GPU work is moving to a dedicated home-lab card.</dd></div>
+    </dl>
+    <p>A local studio that speaks text in a cloned voice and turns it into lip-synced talking video, with nothing sent to the cloud. Voices are only cloned with the speaker&#x27;s consent, and recordings, trained models and secrets never leave the machine or enter the repository. The Voice Studio app queues jobs on a GPU, can narrate a slide deck into a video, and offers an API so other home apps can request speech. Candidate voice models were compared in blind listening rounds before the default was chosen.</p>
+    <h3>Key features</h3>
+    <ul class="features"><li>Text-to-speech in a cloned voice, with Chatterbox as the default and GPT-SoVITS as the fallback</li><li>Lip-synced talking-head video from any audio track (LatentSync 1.5)</li><li>Slide deck to narrated video, with a pronunciation list for tricky words</li><li>GPU job queue and a REST API that other home apps can call</li><li>Blind listening bake-offs to choose between voice models</li><li>Consent-only cloning; a commit hook blocks audio, models and secrets from the repository</li></ul>
+    <h3>Tech</h3>
+    <ul class="tags"><li>Python</li><li>FastAPI</li><li>PyTorch</li><li>GPT-SoVITS</li><li>Chatterbox</li><li>LatentSync</li><li>python-pptx</li><li>PowerShell</li><li>Conda</li></ul>
     <p class="top"><a href="#top">Back to all projects</a></p>
   </article>
   </section>
