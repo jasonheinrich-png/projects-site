@@ -25,7 +25,7 @@
       </div>
       <dl class="row-body">
         <div><dt>Goal</dt><dd>A private assistant for everyday questions, projects and home-lab tasks on local and cloud models, picked by request type, with cloud use only when allowed.</dd></div>
-        <div><dt>Where it stands</dt><dd>Mission Control, model routing and voice are in daily use. Local models and speech now run on a dedicated GPU node instead of the main desktop; recent work added photo and document attachments, a per-chat model picker and streamed replies.</dd></div>
+        <div><dt>Where it stands</dt><dd>In daily use through Mission Control. A multi-GPU home server now runs the main local model, and a GPU job queue spreads photo, image and video work across several cards.</dd></div>
       </dl>
     </li>
     <li class="row">
@@ -104,22 +104,22 @@
   <article class="project" id="local-ai">
     <header>
       <h2>Local AI and Mission Control</h2>
-      <p class="tagline">A private, local-first AI assistant with a model router, a web control panel and voice.</p>
+      <p class="tagline">A private, local-first AI platform: model router, web control panel, voice, and GPU vision and video tools.</p>
       <dl class="meta">
         <div><dt>Status</dt><dd><span class="status status-active">Active</span></dd></div>
-        <div><dt>Updated</dt><dd>November 2026</dd></div>
+        <div><dt>Updated</dt><dd>December 2026</dd></div>
         <div><dt>Repository</dt><dd><code>local-qwen-agent</code> (private)</dd></div>
       </dl>
     </header>
     <dl class="goal-now">
       <div><dt>Goal</dt><dd>A private assistant for everyday questions, projects and home-lab tasks on local and cloud models, picked by request type, with cloud use only when allowed.</dd></div>
-      <div><dt>Where it stands</dt><dd>Mission Control, model routing and voice are in daily use. Local models and speech now run on a dedicated GPU node instead of the main desktop; recent work added photo and document attachments, a per-chat model picker and streamed replies.</dd></div>
+      <div><dt>Where it stands</dt><dd>In daily use through Mission Control. A multi-GPU home server now runs the main local model, and a GPU job queue spreads photo, image and video work across several cards.</dd></div>
     </dl>
-    <p>A self-hosted AI assistant that runs open-weight language models on dedicated home-lab GPU hardware and only reaches out to cloud models when a request is eligible and the owner allows it. Because some models are better at certain tasks than others, a drag-and-drop screen assigns each kind of task to a chosen provider and model; any chat can also pick a model directly or stay strictly local. An agent layer keeps projects, chats and tasks organized, and a router decides which model may handle each request. Mission Control is the everyday web interface, as simple as a mainstream chat app, with operator tools on a separate admin page.</p>
+    <p>A self-hosted AI assistant that runs open-weight models on dedicated home-lab GPU servers and only reaches out to cloud models when a request is eligible and the owner allows it. Because some models are better at certain tasks than others, a drag-and-drop screen assigns each kind of task to a chosen provider and model; any chat can also pick a model directly or stay strictly local. A GPU job queue handles the vision and video work: photo restoration and colorizing, image and short-video generation, animated portraits and reading handwritten captions. Mission Control, the everyday web and phone interface, keeps projects, chats and tasks organized, with operator tools on a separate admin page.</p>
     <h3>Key features</h3>
-    <ul class="features"><li>Local-first routing: cloud use needs explicit approval, spending caps and sensitivity checks; a Local only mode never leaves the house</li><li>Mission Control web UI with Chat, Apps, Devices, Services and Import pages, installable on a phone as a web app</li><li>Per-chat model choice, replies that stream in as they are written, and photo and document attachments</li><li>Voice conversation using local speech recognition and text-to-speech</li><li>Approval-gated actions: the assistant proposes changes and the owner confirms each one</li><li>Manages a small fleet of home-lab machines and containers, with read-only access by default</li></ul>
+    <ul class="features"><li>Local-first routing: cloud use needs explicit approval, spending caps and sensitivity checks; a Local only mode never leaves the house</li><li>Mission Control web and phone app with per-chat model choice, streamed replies, and photo and document attachments</li><li>GPU job queue for vision and video: photo restore, colorize and damage cleanup, image and short-video generation, animated portraits</li><li>A vision-language model reads handwritten photo captions and grades each photo&#x27;s damage, fading and sharpness</li><li>Voice conversation using local speech recognition and text-to-speech</li><li>Approval-gated actions, and a small home-lab fleet managed with read-only access by default</li></ul>
     <h3>Tech</h3>
-    <ul class="tags"><li>Python</li><li>JavaScript</li><li>PowerShell</li><li>Ollama</li><li>Whisper</li><li>Kokoro TTS</li><li>Proxmox</li><li>Linux</li></ul>
+    <ul class="tags"><li>Python</li><li>JavaScript</li><li>Ollama</li><li>Qwen</li><li>Qwen3-VL</li><li>Qwen-Image-Edit</li><li>Wan 2.2</li><li>ComfyUI</li><li>Whisper</li><li>Kokoro TTS</li><li>Proxmox</li><li>Linux</li></ul>
     <p class="top"><a href="#top">Back to all projects</a></p>
   </article>
   <article class="project" id="phone-control">
