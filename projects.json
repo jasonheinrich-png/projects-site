@@ -248,8 +248,8 @@
       "reMarkable 2",
       "Claude API"
     ],
-    "status": "Early",
-    "current": "Version 1.0 is built and passes 26 tests, including simulated installs and rollbacks; the first live install on a tablet is next.",
-    "updated": "2026-11"
+    "status": "Active",
+    "current": "Version 1.0 is installed and working on a reMarkable 2, with the extension chooser, split-screen and Ghostwriter in use.",
+    "updated": "2026-12"
   }
 ]
