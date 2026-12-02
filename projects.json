@@ -281,5 +281,30 @@
     "status": "Active",
     "current": "Voice Studio is in daily use with a Chatterbox voice chosen in a blind test. Lip-sync and slide-to-video work, and the GPU work is moving to a dedicated home-lab card.",
     "updated": "2026-11"
+  },
+  {
+    "slug": "ripple",
+    "name": "Ripple Writing Workspace",
+    "repo": "ripple",
+    "goal": "A private home for writing an original screenplay and planning its animation, where every note traces to its source and only approved ideas become canon.",
+    "tagline": "A private screenplay workspace: an Obsidian story vault with offline search and canon tracking.",
+    "overview": "A private workspace for developing an original screenplay and planning its animated production. Story notes live in an Obsidian vault where each note is marked canon, proposed, rejected or superseded, and only the owner can approve canon. An offline search tool indexes the vault and returns exact passages with line and content-hash citations, so only hand-picked excerpts are ever shared with an AI. A reusable writing-helper skill supports character interviews, exploratory scenes, screenplay drafting and candid editing.",
+    "features": [
+      "Obsidian-compatible story vault; no plugins required",
+      "A status on every note (canon, proposed, rejected, superseded), and only the owner approves canon",
+      "Offline keyword search (SQLite FTS5/BM25) with exact line and content-hash citations",
+      "Original sources kept as versioned snapshots with SHA-256 checksums",
+      "Context is chosen per request; nothing is fed to a model automatically",
+      "Writing-helper skill for character work, scene drafting and editing"
+    ],
+    "tech": [
+      "Python",
+      "SQLite FTS5",
+      "Obsidian",
+      "Markdown"
+    ],
+    "status": "Early",
+    "current": "The story vault, offline search and writing helper are working. Semantic search and AI-drafted answers are designed but not switched on.",
+    "updated": "2026-11"
   }
 ]
