@@ -89,3 +89,16 @@ footer.site { padding-top: 1rem; padding-bottom: 3rem; color: var(--muted); font
   header.site { padding-top: 2.25rem; }
   .project { padding: 1.15rem 1.1rem .8rem; }
 }
+
+/* Executive summary (summary.json) */
+.summary { margin: 0 0 1.5rem; }
+.summary details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; }
+.summary summary { cursor: pointer; list-style: none; }
+.summary summary::-webkit-details-marker { display: none; }
+.summary summary h2 { display: inline; font-size: 1.15rem; margin: 0; }
+.summary summary::after { content: " \25BE"; color: var(--muted); }
+.summary details:not([open]) summary::after { content: " \25B8"; }
+.summary .lead { margin: .75rem 0 0; }
+.summary h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 1rem 0 .3rem; }
+.summary ul { margin: 0; padding-left: 1.1rem; }
+.summary li { margin: .25rem 0; }

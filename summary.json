@@ -1,0 +1,19 @@
+{
+  "title": "Executive summary",
+  "lead": "This is a self-hosted home lab that runs private AI, home automation and hobby engineering projects on hardware I own. Cloud services are used on purpose rather than by default. All of it is defined in private Git repositories, changes ship through tested pull requests, and AI coding agents do much of the day-to-day engineering under my approval.",
+  "sections": [
+    {"heading": "Platform", "items": [
+      ["Compute", "A Proxmox virtualization host runs the VMs and containers, a dedicated multi-GPU server runs the main local model, and further GPU nodes handle speech, vision and video."],
+      ["AI stack", "Open-weight models run locally. A router picks a local or cloud model for each request based on its type, with spending caps, sensitivity checks and a strictly local mode. An agent framework keeps projects, chats and tasks organized, and Mission Control is the web and phone interface, with voice."],
+      ["Media AI", "Speech in a cloned voice and lip-synced talking video, a GPU job queue for photo restoration, colorizing, and image and short-video generation, and a vision model that reads handwritten captions."],
+      ["Operations", "A steward agent tracks every host, VM and container. It runs monitoring, local and offsite backups and weekly scheduled patching, and sends alerts to my phone."]
+    ]},
+    {"heading": "How changes are made", "items": [
+      ["", "AI agents and automation work through service APIs, read-only by default. Anything that changes state goes through a small set of named actions that I approve."],
+      ["", "Every change is a pull request with automated tests. Low-risk fixes merge themselves once tests pass; anything touching security, spending or a cutover waits for my review."],
+      ["", "This page updates itself: each week a local model reads recent commits, drafts updates, passes a privacy check and opens a pull request for review. It never rewrites the goals and overviews I wrote."]
+    ]}
+  ],
+  "closing_heading": "Design principles",
+  "closing": "Local-first and private by default. A person approves anything consequential, and changes can be undone. Daily screens stay simple and operator tools stay separate. Reuse hardware before buying new."
+}
