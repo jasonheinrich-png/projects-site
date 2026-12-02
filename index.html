@@ -118,6 +118,16 @@
         <div><dt>Where it stands</dt><dd>Voice Studio is in daily use with a Chatterbox voice chosen in a blind test. Lip-sync and slide-to-video work, and the GPU work is moving to a dedicated home-lab card.</dd></div>
       </dl>
     </li>
+    <li class="row">
+      <div class="row-head">
+        <h2><a href="#ripple">Ripple Writing Workspace</a></h2>
+        <span class="status status-early">Early</span>
+      </div>
+      <dl class="row-body">
+        <div><dt>Goal</dt><dd>A private home for writing an original screenplay and planning its animation, where every note traces to its source and only approved ideas become canon.</dd></div>
+        <div><dt>Where it stands</dt><dd>The story vault, offline search and writing helper are working. Semantic search and AI-drafted answers are designed but not switched on.</dd></div>
+      </dl>
+    </li>
     </ol>
   </section>
   <section aria-label="Project details" class="details">
@@ -329,6 +339,27 @@
     <ul class="features"><li>Text-to-speech in a cloned voice, with Chatterbox as the default and GPT-SoVITS as the fallback</li><li>Lip-synced talking-head video from any audio track (LatentSync 1.5)</li><li>Slide deck to narrated video, with a pronunciation list for tricky words</li><li>GPU job queue and a REST API that other home apps can call</li><li>Blind listening bake-offs to choose between voice models</li><li>Consent-only cloning; a commit hook keeps audio and model files out of the repository</li></ul>
     <h3>Tech</h3>
     <ul class="tags"><li>Python</li><li>FastAPI</li><li>PyTorch</li><li>GPT-SoVITS</li><li>Chatterbox</li><li>LatentSync</li><li>python-pptx</li><li>PowerShell</li><li>Conda</li></ul>
+    <p class="top"><a href="#top">Back to all projects</a></p>
+  </article>
+  <article class="project" id="ripple">
+    <header>
+      <h2>Ripple Writing Workspace</h2>
+      <p class="tagline">A private screenplay workspace: an Obsidian story vault with offline search and canon tracking.</p>
+      <dl class="meta">
+        <div><dt>Status</dt><dd><span class="status status-early">Early</span></dd></div>
+        <div><dt>Updated</dt><dd>November 2026</dd></div>
+        <div><dt>Repository</dt><dd><code>ripple</code> (private)</dd></div>
+      </dl>
+    </header>
+    <dl class="goal-now">
+      <div><dt>Goal</dt><dd>A private home for writing an original screenplay and planning its animation, where every note traces to its source and only approved ideas become canon.</dd></div>
+      <div><dt>Where it stands</dt><dd>The story vault, offline search and writing helper are working. Semantic search and AI-drafted answers are designed but not switched on.</dd></div>
+    </dl>
+    <p>A private workspace for developing an original screenplay and planning its animated production. Story notes live in an Obsidian vault where each note is marked canon, proposed, rejected or superseded, and only the owner can approve canon. An offline search tool indexes the vault and returns exact passages with line and content-hash citations, so only hand-picked excerpts are ever shared with an AI. A reusable writing-helper skill supports character interviews, exploratory scenes, screenplay drafting and candid editing.</p>
+    <h3>Key features</h3>
+    <ul class="features"><li>Obsidian-compatible story vault; no plugins required</li><li>A status on every note (canon, proposed, rejected, superseded), and only the owner approves canon</li><li>Offline keyword search (SQLite FTS5/BM25) with exact line and content-hash citations</li><li>Original sources kept as versioned snapshots with SHA-256 checksums</li><li>Context is chosen per request; nothing is fed to a model automatically</li><li>Writing-helper skill for character work, scene drafting and editing</li></ul>
+    <h3>Tech</h3>
+    <ul class="tags"><li>Python</li><li>SQLite FTS5</li><li>Obsidian</li><li>Markdown</li></ul>
     <p class="top"><a href="#top">Back to all projects</a></p>
   </article>
   </section>
