@@ -221,5 +221,35 @@
     "status": "Early",
     "current": "Requirements and design are written up; implementation is starting.",
     "updated": "2026-10"
+  },
+  {
+    "slug": "paper-companion",
+    "name": "Paper Companion",
+    "repo": "paper-companion",
+    "goal": "Let anyone add useful extensions to a reMarkable 2 tablet from Windows, safely and reversibly, without command lines or developer tools.",
+    "tagline": "A Windows app for adding extensions to a reMarkable 2 tablet, including an AI that answers on the page.",
+    "overview": "A Windows desktop app that walks through connecting to a reMarkable 2 e-ink tablet, takes a checked backup and installs extensions, with no Python, Git or SSH client needed. On the tablet, a chooser switches extensions on and off, including split-screen and Ghostwriter, which sends a handwritten page to Claude and writes the answer back. Every install is a transaction that can be rolled back, and it works with the tablet's existing software rather than replacing it. One installer bundles everything the app needs, along with an offline how-to guide.",
+    "features": [
+      "Step-by-step connection wizard; no Python, Git or SSH client needed",
+      "Checked backup before any change, with install and rollback handled as one transaction",
+      "On-tablet extension chooser to switch add-ons on and off",
+      "Split-screen, and Ghostwriter: write a question by hand and Claude answers on the page",
+      "Offline how-to guide built into the app",
+      "Single Windows installer that bundles its runtime and tablet components"
+    ],
+    "tech": [
+      "Python",
+      "PySide6",
+      "Paramiko",
+      "PyInstaller",
+      "QML",
+      "C#",
+      "PowerShell",
+      "reMarkable 2",
+      "Claude API"
+    ],
+    "status": "Early",
+    "current": "Version 1.0 is built and passes 26 tests, including simulated installs and rollbacks; the first live install on a tablet is next.",
+    "updated": "2026-11"
   }
 ]
