@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TARGETS = ["index.html", "style.css", "projects.json"]
+TARGETS = ["index.html", "style.css", "projects.json"] + (["summary.json"] if Path(__file__).with_name("summary.json").exists() else [])
 SALT = "projects-site-denylist:"
 TOKEN = re.compile(r"[a-z0-9]+")
 MAX_NGRAM = 6

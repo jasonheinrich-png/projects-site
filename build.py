@@ -48,6 +48,29 @@ def tags(items):
     return "".join(f'<li>{e(t)}</li>' for t in items)
 
 
+def summary_html():
+    """Optional site-wide executive summary from summary.json (owner-written; never edited by the updater)."""
+    path = Path(__file__).with_name("summary.json")
+    if not path.exists():
+        return ""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    parts = [f'<p class="lead">{e(data["lead"])}</p>']
+    for sec in data.get("sections", []):
+        items = "".join(
+            f"<li><strong>{e(label)}:</strong> {e(text)}</li>" if label else f"<li>{e(text)}</li>"
+            for label, text in sec["items"])
+        parts.append(f"<h3>{e(sec['heading'])}</h3><ul>{items}</ul>")
+    if data.get("closing"):
+        parts.append(f"<h3>{e(data.get('closing_heading', ''))}</h3><p>{e(data['closing'])}</p>")
+    return f"""
+  <section aria-label="Executive summary" class="summary">
+    <details open>
+      <summary><h2>{e(data["title"])}</h2></summary>
+      {"".join(parts)}
+    </details>
+  </section>"""
+
+
 def row(p):
     s = p["status"].lower()
     return f"""
@@ -93,6 +116,7 @@ def detail(p):
 def render(projects):
     rows = "".join(row(p) for p in projects)
     details = "".join(detail(p) for p in projects)
+    summary = summary_html()
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -110,7 +134,7 @@ def render(projects):
   <h1>{e(TITLE)}</h1>
   <p>{e(INTRO)}</p>
 </header>
-<main>
+<main>{summary}
   <section aria-label="Project overview">
     <ol class="list" id="projects">{rows}
     </ol>
