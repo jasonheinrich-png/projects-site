@@ -31,7 +31,7 @@
       </div>
       <dl class="row-body">
         <div><dt>Goal</dt><dd>A private assistant for everyday questions, projects and home-lab tasks on local and cloud models, picked by request type, with cloud use only when allowed.</dd></div>
-        <div><dt>Where it stands</dt><dd>In daily use through Mission Control. A multi-GPU home server now runs the main local model, and a GPU job queue spreads photo, image and video work across several cards.</dd></div>
+        <div><dt>Where it stands</dt><dd>In daily use through Mission Control. The media queue now spans several GPU workers, with heavier photo restores on their own model, and deploys go out as one script with a preview gate and automatic rollback.</dd></div>
       </dl>
     </li>
     <li class="row">
@@ -71,7 +71,7 @@
       </div>
       <dl class="row-body">
         <div><dt>Goal</dt><dd>Turn a physical object into a printable STL with a compact camera, turntable and lights, then send it for approval and on to a 3D printer automatically.</dd></div>
-        <div><dt>Where it stands</dt><dd>A 12-view lighting and rotation capture test succeeded; checking photogrammetry reconstruction quality is next.</dd></div>
+        <div><dt>Where it stands</dt><dd>Capture is reliable: three unattended 36-view rings passed with all images decoded and exposures matching settings. The first reconstruction preview exists but shape checks still fail, leaving mesh quality unproven.</dd></div>
       </dl>
     </li>
     <li class="row">
@@ -149,11 +149,11 @@
     </header>
     <dl class="goal-now">
       <div><dt>Goal</dt><dd>A private assistant for everyday questions, projects and home-lab tasks on local and cloud models, picked by request type, with cloud use only when allowed.</dd></div>
-      <div><dt>Where it stands</dt><dd>In daily use through Mission Control. A multi-GPU home server now runs the main local model, and a GPU job queue spreads photo, image and video work across several cards.</dd></div>
+      <div><dt>Where it stands</dt><dd>In daily use through Mission Control. The media queue now spans several GPU workers, with heavier photo restores on their own model, and deploys go out as one script with a preview gate and automatic rollback.</dd></div>
     </dl>
     <p>A self-hosted AI assistant that runs open-weight models on dedicated home-lab GPU servers and only reaches out to cloud models when a request is eligible and the owner allows it. Because some models are better at certain tasks than others, a drag-and-drop screen assigns each kind of task to a chosen provider and model; any chat can also pick a model directly or stay strictly local. A GPU job queue handles the vision and video work: photo restoration and colorizing, image and short-video generation, animated portraits and reading handwritten captions. Mission Control, the everyday web and phone interface, keeps projects, chats and tasks organized, with operator tools on a separate admin page.</p>
     <h3>Key features</h3>
-    <ul class="features"><li>Local-first routing: cloud use needs explicit approval, spending caps and sensitivity checks; a Local only mode never leaves the house</li><li>Mission Control web and phone app with per-chat model choice, streamed replies, and photo and document attachments</li><li>GPU job queue for vision and video: photo restore, colorize and damage cleanup, image and short-video generation, animated portraits</li><li>A vision-language model reads handwritten photo captions and grades each photo&#x27;s damage, fading and sharpness</li><li>Voice conversation using local speech recognition and text-to-speech</li><li>Approval-gated actions, and a small home-lab fleet managed with read-only access by default</li></ul>
+    <ul class="features"><li>Local-first routing: cloud use needs explicit approval, spending caps and sensitivity checks; a Local only mode never leaves the house</li><li>Mission Control web and phone app with per-chat model choice, streamed replies, and photo and document attachments</li><li>GPU job queue for vision and video: photo restore, colorize and damage cleanup, image and short-video generation, animated portraits</li><li>A jobs page compares two results side by side from a link, with locked zoom and a slider</li><li>A vision-language model reads handwritten photo captions and grades each photo&#x27;s damage, fading and sharpness</li><li>Voice conversation with local speech recognition and text-to-speech; approval-gated actions and read-only fleet access by default</li></ul>
     <h3>Tech</h3>
     <ul class="tags"><li>Python</li><li>JavaScript</li><li>Ollama</li><li>Qwen</li><li>Qwen3-VL</li><li>Qwen-Image-Edit</li><li>Wan 2.2</li><li>ComfyUI</li><li>Whisper</li><li>Kokoro TTS</li><li>Proxmox</li><li>Linux</li></ul>
     <p class="top"><a href="#top">Back to all projects</a></p>
@@ -227,19 +227,19 @@
       <p class="tagline">Turning ordinary photos into 3D-printable STL models, no laser scanner needed.</p>
       <dl class="meta">
         <div><dt>Status</dt><dd><span class="status status-active">Active</span></dd></div>
-        <div><dt>Updated</dt><dd>November 2026</dd></div>
+        <div><dt>Updated</dt><dd>December 2026</dd></div>
         <div><dt>Repository</dt><dd><code>camera-scan-station</code> (private)</dd></div>
       </dl>
     </header>
     <dl class="goal-now">
       <div><dt>Goal</dt><dd>Turn a physical object into a printable STL with a compact camera, turntable and lights, then send it for approval and on to a 3D printer automatically.</dd></div>
-      <div><dt>Where it stands</dt><dd>A 12-view lighting and rotation capture test succeeded; checking photogrammetry reconstruction quality is next.</dd></div>
+      <div><dt>Where it stands</dt><dd>Capture is reliable: three unattended 36-view rings passed with all images decoded and exposures matching settings. The first reconstruction preview exists but shape checks still fail, leaving mesh quality unproven.</dd></div>
     </dl>
     <p>The goal is to go from a physical object to a printable STL file using only an off-the-shelf compact camera instead of an expensive laser scanner. Capture tools coordinate the camera (running custom firmware), a motorized turntable and two LED light bars to photograph the object from evenly spaced angles; photogrammetry then rebuilds those photos into a 3D mesh. Each session records its settings, and finished scans are audited and packaged with checksums for transfer to the reconstruction machine. The hardware is mostly repurposed: digital cameras that had been gathering dust for 7 to 15 years, smart plugs for the lights and a cheap USB-controlled turntable.</p>
     <h3>Key features</h3>
-    <ul class="features"><li>Photo-to-STL pipeline: photograph an object, reconstruct a mesh with photogrammetry, export an STL</li><li>Automatic rings of photos at set angles, waiting for the turntable to settle before each shot</li><li>Saved presets for zoom, focus, ISO, aperture, shutter speed and lighting</li><li>Session metadata and camera logs recorded alongside the images</li><li>Audit tool checks image headers, dimensions, duplicates and inventory</li><li>Packaging and verification with SHA-256 checksums for safe transfer</li></ul>
+    <ul class="features"><li>Photo-to-STL pipeline: photograph an object, reconstruct a mesh with photogrammetry, export an STL</li><li>Automatic rings of photos at set angles, waiting for the turntable to settle before each shot</li><li>Saved presets for zoom, focus, ISO, aperture, shutter speed and lighting</li><li>Unattended capture verified: consecutive 36-view rings finished with exposures matching settings</li><li>Session metadata, camera logs and pilot results recorded alongside the images</li><li>Audit and packaging tools check image headers, duplicates and SHA-256 checksums for transfer</li></ul>
     <h3>Tech</h3>
-    <ul class="tags"><li>Python</li><li>PowerShell</li><li>Windows</li><li>CHDK</li><li>Serial (USB)</li><li>Photogrammetry</li><li>3D printing</li></ul>
+    <ul class="tags"><li>Python</li><li>PowerShell</li><li>Windows</li><li>CHDK</li><li>USB serial</li><li>Photogrammetry</li><li>3D printing</li><li>Motorized turntable</li><li>LED light bars</li></ul>
     <p class="top"><a href="#top">Back to all projects</a></p>
   </article>
   <article class="project" id="go2-home-console">
