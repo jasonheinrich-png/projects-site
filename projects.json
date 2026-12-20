@@ -10,26 +10,24 @@
       "Local-first routing: cloud use needs explicit approval, spending caps and sensitivity checks; a Local only mode never leaves the house",
       "Mission Control web and phone app with per-chat model choice, streamed replies, and photo and document attachments",
       "GPU job queue for vision and video: photo restore, colorize and damage cleanup, image and short-video generation, animated portraits",
-      "A jobs page compares two results side by side from a link, with locked zoom and a slider",
-      "A vision-language model reads handwritten photo captions and grades each photo's damage, fading and sharpness",
-      "Voice conversation with local speech recognition and text-to-speech; approval-gated actions and read-only fleet access by default"
+      "Queue workers only take jobs once they match the signed build, so an outdated worker sits out instead of redoing finished work",
+      "Voice conversation with local speech recognition and text-to-speech; a ring around the mic grows as you speak, and empty recordings are reported",
+      "New models are trialled on a copy of the photo pipeline behind owner approval before any switch to production"
     ],
     "tech": [
       "Python",
       "JavaScript",
       "Ollama",
       "Qwen",
-      "Qwen3-VL",
-      "Qwen-Image-Edit",
-      "Wan 2.2",
       "ComfyUI",
       "Whisper",
       "Kokoro TTS",
       "Proxmox",
-      "Linux"
+      "Linux",
+      "Android app"
     ],
     "status": "Active",
-    "current": "In daily use through Mission Control. The media queue now spans several GPU workers, with heavier photo restores on their own model, and deploys go out as one script with a preview gate and automatic rollback.",
+    "current": "In daily use through Mission Control. The media queue spans several GPU workers that only accept jobs when they match the signed build, and a small new model is being trialled for photo judging.",
     "updated": "2026-12"
   },
   {
