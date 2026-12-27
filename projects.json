@@ -5,14 +5,14 @@
     "repo": "local-qwen-agent",
     "goal": "A private assistant for everyday questions, projects and home-lab tasks on local and cloud models, picked by request type, with cloud use only when allowed.",
     "overview": "A self-hosted AI assistant that runs open-weight models on dedicated home-lab GPU servers and only reaches out to cloud models when a request is eligible and the owner allows it. Because some models are better at certain tasks than others, a drag-and-drop screen assigns each kind of task to a chosen provider and model; any chat can also pick a model directly or stay strictly local. A GPU job queue handles the vision and video work: photo restoration and colorizing, image and short-video generation, animated portraits and reading handwritten captions. Mission Control, the everyday web and phone interface, keeps projects, chats and tasks organized, with operator tools on a separate admin page.",
-    "tagline": "A private, local-first AI platform: model router, web control panel, voice, and GPU vision and video tools.",
+    "tagline": "A private, local-first AI platform: model router, web and phone control, voice, music, and GPU media tools.",
     "features": [
       "Local-first routing: cloud use needs explicit approval, spending caps and sensitivity checks; a Local only mode never leaves the house",
       "Mission Control web and phone app with per-chat model choice, streamed replies, and photo and document attachments",
       "GPU job queue for vision and video: photo restore, colorize and damage cleanup, image and short-video generation, animated portraits",
-      "Queue workers only take jobs once they match the signed build, so an outdated worker sits out instead of redoing finished work",
       "Voice conversation with local speech recognition and text-to-speech; a ring around the mic grows as you speak, and empty recordings are reported",
-      "New models are trialled on a copy of the photo pipeline behind owner approval before any switch to production"
+      "Music generation with a coaching pass drawn from the model's own tutorial and a lyrics helper that knows the model",
+      "Local first-pass triage of incoming requests by a small local model; heavy photo restores can trial a larger working size"
     ],
     "tech": [
       "Python",
@@ -22,28 +22,29 @@
       "ComfyUI",
       "Whisper",
       "Kokoro TTS",
+      "ACE-Step",
       "Proxmox",
       "Linux",
       "Android app"
     ],
     "status": "Active",
-    "current": "In daily use through Mission Control. The media queue spans several GPU workers that only accept jobs when they match the signed build, and a small new model is being trialled for photo judging.",
+    "current": "In daily use through Mission Control. A small local model now does first-pass triage of incoming requests, music tools are live, and a larger working size for heavy photo restores is in trial.",
     "updated": "2026-12"
   },
   {
     "slug": "phone-control",
     "name": "AI Phone Control",
     "repo": "phone-control",
-    "tagline": "Voice-triggered Android automations with a monitor that checks whether they actually worked.",
     "goal": "Voice commands through common smart-home ecosystems that operate Android apps, with every action confirmed to have actually happened.",
     "overview": "A dedicated Android phone runs automation workflows that operate other apps on request, triggered by smart-speaker voice commands through a home automation hub. Because tapping through another app's UI can fail silently, a companion monitor watches each run, captures the screen state and classifies the outcome instead of trusting a simple success code. The project repaired and hardened an earlier set of workflows and added health checks so problems are noticed quickly.",
+    "tagline": "Voice-triggered Android automations with a monitor that checks whether they actually worked.",
     "features": [
       "Phone workflows wake the screen, read the target app's UI and act only when the expected state is present",
       "Voice commands via a smart speaker and a home automation hub, plus a custom integration and skill",
-      "Node.js monitor that follows each run and sorts results into clear outcomes (failed, blocked, already on, confirmed, unconfirmed)",
-      "On-device text recognition fallback when animations prevent reading the UI tree",
-      "Heartbeat and watchdog alerts if the phone goes quiet or a scheduled run cannot be confirmed",
-      "Deliberately no blind retries after an uncertain result"
+      "Node.js monitor follows each run and sorts results into clear outcomes: failed, blocked, already on, confirmed or unconfirmed",
+      "Grocery list looks each item up at a store, saves its aisle and shows the list grouped and ordered by aisle",
+      "Usual brands come from past orders, matched with narrow patterns and an optional search term for aisle updates",
+      "Five-minute heartbeat and watchdog alerts by notification and email; uncertain results are reported, never blind-retried"
     ],
     "tech": [
       "JavaScript (Node.js)",
@@ -53,11 +54,12 @@
       "Tasker",
       "Home Assistant",
       "Alexa",
-      "ADB"
+      "ADB",
+      "SMTP email"
     ],
     "status": "Active",
-    "current": "Workflows repaired and hardened; the outcome monitor, heartbeat and watchdog alerts are running.",
-    "updated": "2026-11"
+    "current": "Workflows are repaired and hardened, with the outcome monitor, heartbeat and watchdog alerts running. A grocery list now looks up items and aisles; tests confirm the alert paths, not actual activation.",
+    "updated": "2026-12"
   },
   {
     "slug": "champleague",
@@ -122,8 +124,8 @@
       "Photo-to-STL pipeline: photograph an object, reconstruct a mesh with photogrammetry, export an STL",
       "Automatic rings of photos at set angles, waiting for the turntable to settle before each shot",
       "Saved presets for zoom, focus, ISO, aperture, shutter speed and lighting",
-      "Unattended capture verified: consecutive 36-view rings finished with exposures matching settings",
-      "Session metadata, camera logs and pilot results recorded alongside the images",
+      "Unattended capture verified: three consecutive 36-view rings finished with exposures matching settings",
+      "Session metadata and camera logs recorded alongside the images",
       "Audit and packaging tools check image headers, duplicates and SHA-256 checksums for transfer"
     ],
     "tech": [
@@ -138,7 +140,7 @@
       "LED light bars"
     ],
     "status": "Active",
-    "current": "Capture is reliable: three unattended 36-view rings passed with all images decoded and exposures matching settings. The first reconstruction preview exists but shape checks still fail, leaving mesh quality unproven.",
+    "current": "Capture is reliable: three unattended 36-view rings passed with all images decoded and exposures matching settings. Reconstruction is still unproven; mesh experiments are kept for later comparison.",
     "updated": "2026-12"
   },
   {
